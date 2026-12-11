@@ -4,6 +4,8 @@ import { PoinBadge } from "@/components/ui";
 import RoleWidgetGrid from "@/components/RoleWidgetGrid";
 import { rupiah } from "@/lib/time";
 import { ambilTransaksi, bacaRentang, ringkas } from "@/lib/keuangan";
+import CorbelHome from "@/components/CorbelHome";
+import { dataBerandaPengasuh } from "@/lib/corbel-data";
 
 function formatTanggalPanjangID(date) {
   return new Date(date).toLocaleDateString("id-ID", { timeZone: "Asia/Jakarta", day: "numeric", month: "long", year: "numeric" });
@@ -44,87 +46,13 @@ export default async function BerandaPengasuh() {
       statusText: berlangsung ? "Sedang berlangsung" : diffHari <= 0 ? "Hari ini" : `${diffHari} hari lagi`,
     };
   })() : null;
+  const corbel = await dataBerandaPengasuh();
 
   return (
     <>
-      <div className="page-heading-desktop">
-        <h1>Beranda Pengasuh</h1>
-        <p className="sub">Gambaran umum santri, perizinan, dan keuangan.</p>
-      </div>
+      <CorbelHome data={corbel} />
 
-      <RoleWidgetGrid
-        rowHeight={215}
-        widgets={[
-          {
-            id: "keputusan",
-            size: "wide",
-            variant: "hero",
-            label: "Perlu keputusan",
-            content: (
-              <>
-                <div className="role-widget-stack">
-                  <div className="k">Perlu keputusan Anda</div>
-                  <div className="n">{menunggu}</div>
-                  <div className="d">{menunggu > 0 ? "izin pulang lebih dari 3 hari menunggu persetujuan" : "Tidak ada izin yang menunggu saat ini."}</div>
-                </div>
-                {menunggu > 0 && <Link className="emas-btn" href="/pengasuh/persetujuan">Tinjau sekarang</Link>}
-              </>
-            ),
-          },
-          {
-            id: "santri",
-            size: "sm",
-            label: "Jumlah santri",
-            content: (
-              <div className="role-widget-stack">
-                <div className="k">Jumlah santri</div>
-                <div className="n">{total}</div>
-                <div className="d">{putra} putra, {putri} putri</div>
-              </div>
-            ),
-          },
-          {
-            id: "luar",
-            size: "sm",
-            label: "Di luar pondok",
-            content: (
-              <div className="role-widget-stack">
-                <div className="k">Di luar pondok</div>
-                <div className="n">{diLuar}</div>
-                <div className="d">sedang izin keluar atau pulang</div>
-              </div>
-            ),
-          },
-          {
-            id: "saldo",
-            size: "wide",
-            label: "Total saldo",
-            content: (
-              <>
-                <div>
-                  <div className="k">Total saldo seluruh santri</div>
-                  <div className="n" style={{ fontSize: "1.85rem" }}>{rupiah(saldo._sum.saldo)}</div>
-                  <div className="d" style={{ marginTop: ".15rem" }}>30 hari terakhir</div>
-                </div>
-                <div className="bar-list" style={{ marginTop: ".65rem" }}>
-                  <div className="bar-row wide-val">
-                    <span className="bar-label">Masuk</span>
-                    <div className="bar-track"><div className="bar-fill" style={{ width: `${Math.round((r.topup / maksArus) * 100)}%` }} /></div>
-                    <span className="bar-val">{rupiah(r.topup)}</span>
-                  </div>
-                  <div className="bar-row wide-val">
-                    <span className="bar-label">Diambil</span>
-                    <div className="bar-track"><div className="bar-fill gold" style={{ width: `${Math.round((r.ambil / maksArus) * 100)}%` }} /></div>
-                    <span className="bar-val">{rupiah(r.ambil)}</span>
-                  </div>
-                </div>
-              </>
-            ),
-          },
-        ]}
-      />
-
-      <div className="cols">
+      <div className="cols" style={{ marginTop: "1rem" }}>
         <div className="card">
           <h2>Jumlah santri per kelas</h2>
           <div className="bar-list">

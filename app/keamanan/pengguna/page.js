@@ -41,7 +41,7 @@ export default async function Pengguna({ searchParams }) {
       <p className="sub">Kelola akun semua peran: buat akun, reset password, dan nonaktifkan akun.</p>
       <Flash searchParams={searchParams} />
 
-      <div className="grid">
+      <div className="stat-grid">
         {Object.entries(PERAN).map(([k, l]) => <div className="stat" key={k}><div className="n">{hit[k] || 0}</div><div className="l">{l}</div></div>)}
         <div className="stat"><div className="n">{nonaktif}</div><div className="l">Akun nonaktif</div></div>
       </div>

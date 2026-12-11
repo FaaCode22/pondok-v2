@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useFormStatus } from "react-dom";
+import { useFormState, useFormStatus } from "react-dom";
+import { useRouter } from "next/navigation";
 
 function Ikon({ nama }) {
   const common = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true };
@@ -19,6 +20,8 @@ function PanahKirim({ valid, onNext }) {
 }
 
 export default function LoginForm({ action, error }) {
+  const router = useRouter();
+  const [hasil, formAction] = useFormState(action, null);
   const [langkah, setLangkah] = useState("username");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -34,6 +37,11 @@ export default function LoginForm({ action, error }) {
     usernameRef.current?.focus();
   }, [langkah]);
 
+  useEffect(() => {
+    if (!hasil?.redirectTo) return;
+    router.replace(hasil.redirectTo);
+  }, [hasil?.redirectTo, router]);
+
   function lanjut(event) {
     if (event.key === "Enter") {
       event.preventDefault();
@@ -47,12 +55,19 @@ export default function LoginForm({ action, error }) {
     setLangkah("username");
   }
 
-  return <section className="lg-form-area">
-    <form action={action} className="lg-form">
+  const pesanError = hasil?.error === "nonaktif"
+    ? "Akun ini dinonaktifkan. Hubungi petugas keamanan."
+    : hasil?.error === "salah"
+      ? "Username atau password salah."
+      : error;
+
+  return <>
+    <section className="lg-form-area">
+    <form action={formAction} className="lg-form">
       <div className="lg-judul" key={langkah}>
         <h1>{langkah === "username" ? "Selamat datang" : "Password Anda"}</h1>
         <p>{langkah === "username" ? "Masuk ke Sistem Pondok Mabar" : `Untuk akun ${username}`}</p>
-        {error && <div className="lg-error" role="alert">{error}</div>}
+        {pesanError && <div className="lg-error" role="alert">{pesanError}</div>}
       </div>
       <div className="lg-isian" hidden={langkah !== "username"}>
         <div className="lg-kaca"><span className="lg-ikon"><Ikon nama="user" /></span><input ref={usernameRef} type="text" name="username" aria-label="Username" autoComplete="username" placeholder="Username" value={username} onChange={e => setUsername(e.target.value)} onKeyDown={lanjut} required={langkah === "username"} /><PanahKirim valid={Boolean(username.trim())} onNext={() => { if (username.trim()) setLangkah("password"); }} /></div>
@@ -62,5 +77,6 @@ export default function LoginForm({ action, error }) {
         <button type="button" className="lg-ganti" onClick={gantiUsername}><Ikon nama="left" />Ganti username</button>
       </div>
     </form>
-  </section>;
+    </section>
+  </>;
 }

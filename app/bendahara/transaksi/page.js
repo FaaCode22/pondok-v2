@@ -56,7 +56,7 @@ export default async function Transaksi({ searchParams }) {
         </form>
       </div>
 
-      <div className="grid">
+      <div className="stat-grid">
         <div className="stat"><div className="n" style={{ fontSize: "1.3rem" }}>{rupiah(total("TOPUP"))}</div><div className="l">Total setoran</div></div>
         <div className="stat"><div className="n" style={{ fontSize: "1.3rem" }}>{rupiah(total("AMBIL"))}</div><div className="l">Total pengambilan</div></div>
         <div className="stat"><div className="n">{jumlah}</div><div className="l">Jumlah transaksi</div></div>

@@ -5,7 +5,8 @@ import FormAksi from "@/components/FormAksi";
 import { topup, ambil } from "@/app/actions/bendahara";
 import { bagianWIB, fmt, rupiah, waLink } from "@/lib/time";
 import { BATAS_AMBIL_HARIAN, jendelaAmbilTerbuka } from "@/lib/rules";
-import RoleWidgetGrid from "@/components/RoleWidgetGrid";
+import CorbelHome from "@/components/CorbelHome";
+import { dataBerandaBendahara } from "@/lib/corbel-data";
 
 const PER_HALAMAN = 25;
 
@@ -43,64 +44,22 @@ export default async function Uangsaku({ searchParams }) {
     ? hasil.map((sn) => ({ sn, r: skor(sn) }))
         .sort((a, b) => a.r - b.r || a.sn.nama.localeCompare(b.sn.nama, "id") || a.sn.saldo - b.sn.saldo)
         .map((x) => x.sn)
-        .slice((hal - 1) * PER_HALAMAN, hal * PER_HALAMAN)
     : hasil;
+  const corbel = await dataBerandaBendahara();
   const jmlHal = Math.max(1, Math.ceil(jumlah / PER_HALAMAN));
   const qs = (p) => `/bendahara?${new URLSearchParams({ ...(q && { q }), hal: String(p) }).toString()}`;
 
   return (
     <>
-      <div className="page-heading-desktop">
-        <h1>Uang Saku Santri</h1>
-        <p className="sub">Terima setoran dari wali dan layani pengambilan harian.</p>
-      </div>
+      <CorbelHome data={corbel} />
 
-      <RoleWidgetGrid
-        maxColumns={3}
-        rowHeight={135}
-        widgets={[
-          {
-            id: "total-saldo",
-            size: "sm",
-            variant: "compact",
-            label: "Total saldo",
-            content: (
-              <>
-                <div className="k">Total saldo seluruh santri</div>
-                <div className="n" style={{ fontSize: "1.7rem" }}>{rupiah(totalSaldo._sum.saldo)}</div>
-              </>
-            ),
-          },
-          {
-            id: "saldo-rendah",
-            size: "sm",
-            variant: "compact",
-            label: "Saldo menipis",
-            content: (
-              <>
-                <div className="k">Santri dengan saldo di bawah {rupiah(BATAS_AMBIL_HARIAN)}</div>
-                <div className="n" style={{ fontSize: "1.85rem" }}>{jumlahRendah}</div>
-              </>
-            ),
-          },
-          {
-            id: "layanan",
-            size: "sm",
-            variant: "status-dark",
-            label: "Layanan pengambilan",
-            content: (
-              <>
-                <div className="k">Layanan pengambilan</div>
-                <div className="n" style={{ fontSize: "1.55rem", display: "flex", alignItems: "center", gap: ".55rem", marginTop: ".35rem" }}>
-                  <span className={`status-dot ${buka ? "open" : "closed"}`} aria-hidden="true" />
-                  <span>{buka ? "Dibuka" : "Ditutup"}</span>
-                </div>
-                <div className="l">16:00&ndash;17:00 WIB. Sekarang {jam} WIB.</div>
-              </>
-            ),
-          },
-        ]}
-      />
+      <div className="card" style={{ marginTop: "1rem", marginBottom: ".4rem" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: ".6rem 1rem" }}>
+          <span className={`status-dot ${buka ? "open" : "closed"}`} aria-hidden="true" />
+          <b style={{ color: "var(--cb-text)" }}>Layanan pengambilan {buka ? "Dibuka" : "Ditutup"}</b>
+          <span className="mute">16:00–17:00 WIB · Sekarang {jam} WIB · Total saldo seluruh santri {rupiah(totalSaldo._sum.saldo)} · {jumlahRendah} santri saldo menipis</span>
+        </div>
+      </div>
 
       <div className="cols">
         <div className="card">

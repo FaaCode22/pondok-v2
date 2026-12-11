@@ -37,7 +37,7 @@ export default async function DetailAnak({ params, searchParams }) {
       <p className="sub">NIS {a.nis} | {a.gender === "L" ? "Putra" : "Putri"} | Kelas {a.kelas}</p>
       <Flash searchParams={searchParams} />
 
-      <div className="grid">
+      <div className="stat-grid">
         <div className="stat"><div className="n" style={{ fontSize: "1.4rem" }}>{rupiah(a.saldo)}</div><div className="l">Saldo uang saku</div></div>
         <div className="stat"><div className="n">{a.poin}</div><div className="l">Poin pelanggaran<br /><span className={`badge ${sp.level === "aman" ? "ok" : sp.level === "waspada" ? "warn" : "err"}`}>{sp.teks}</span></div></div>
         <div className="stat"><div className="l">Status sekarang</div><div><span className={`badge ${st.level}`}>{st.teks}</span></div></div>

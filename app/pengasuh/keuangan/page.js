@@ -27,7 +27,7 @@ export default async function LaporanKeuangan({ searchParams }) {
         </form>
       </div>
 
-      <div className="grid">
+      <div className="stat-grid">
         <div className="stat"><div className="n" style={{ fontSize: "1.3rem" }}>{rupiah(r.topup)}</div><div className="l">Total setoran masuk</div></div>
         <div className="stat"><div className="n" style={{ fontSize: "1.3rem" }}>{rupiah(r.ambil)}</div><div className="l">Total diambil santri</div></div>
         <div className="stat"><div className="n" style={{ fontSize: "1.3rem" }}>{rupiah(r.topup - r.ambil)}</div><div className="l">Selisih periode</div></div>

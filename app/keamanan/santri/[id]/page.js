@@ -32,7 +32,7 @@ export default async function DetailSantri({ params, searchParams }) {
       <p className="sub">NIS {s.nis} | {s.gender === "L" ? "Putra" : "Putri"} | Kelas {s.kelas} | Tahun ajaran {s.tahunAjaran.nama}</p>
       <Flash searchParams={searchParams} />
 
-      <div className="grid">
+      <div className="stat-grid">
         <div className="stat"><div className="n">{s.poin}</div><div className="l">Poin pelanggaran <br /><span className={`badge ${sp.level === "aman" ? "ok" : sp.level === "waspada" ? "warn" : "err"}`}>{sp.teks}</span></div></div>
         <div className="stat"><div className="n" style={{ fontSize: "1.1rem" }}>{s.wali.nama}</div><div className="l">Wali ({s.wali.phone || "-"})</div></div>
       </div>
