@@ -4,6 +4,7 @@ import { Flash, StatusBadge, JenisBadge } from "@/components/ui";
 import { fmt, durasiTeks } from "@/lib/time";
 import { aksiIzinKeamanan, tandaiWaDikirim } from "@/app/actions/keamanan";
 import { waPenolakan } from "@/lib/pemanggilan";
+import { CorbelTitle, CorbelSub, CorbelCard, CorbelRow } from "@/components/CorbelPageMotion";
 
 const TAB = [
   ["aktif", "Perlu tindakan"],
@@ -38,15 +39,12 @@ export default async function DaftarIzin({ searchParams }) {
       orderBy: { createdAt: "desc" }, take: 100,
     }),
     prisma.izin.groupBy({ by: ["status"], _count: { _all: true } }),
-    // penolakan pengasuh yang pesan WhatsApp-nya belum dikirim ke wali
     prisma.izin.count({ where: { status: "DITOLAK", ditolakOleh: "PENGASUH", waDikirim: false } }),
   ]);
   const sekarang = new Date();
-  // izin pulang yang bertabrakan dengan pekan ujian tidak boleh disetujui
   const ujian = await prisma.pekanUjian.findMany({ where: { selesai: { gte: sekarang } } });
   const bentrokUjian = (i) => i.jenis === "PULANG" && ujian.some((u) => u.mulai <= i.selesai && u.selesai >= i.mulai);
 
-  // jumlah izin per tab, ditampilkan sebagai lingkaran angka
   const hitung = Object.fromEntries(grup.map((g) => [g.status, g._count._all]));
   const jumlahTab = {
     aktif: (hitung.DIAJUKAN || 0) + (hitung.DISETUJUI || 0),
@@ -55,12 +53,15 @@ export default async function DaftarIzin({ searchParams }) {
     DISETUJUI: hitung.DISETUJUI || 0,
     DITOLAK: belumWa,
   };
-  const perhatian = new Set(["DIAJUKAN", "MENUNGGU_PENGASUH", "DITOLAK"]); // status yang sedang menunggu keputusan
+  const perhatian = new Set(["DIAJUKAN", "MENUNGGU_PENGASUH", "DITOLAK"]);
 
   return (
     <>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: ".5rem" }}>
-        <div><h1>Izin Santri</h1><p className="sub">Izin keluar, izin pulang, dan izin berobat.</p></div>
+        <div>
+          <CorbelTitle text="Izin Santri" />
+          <CorbelSub>Izin keluar, izin pulang, dan izin berobat.</CorbelSub>
+        </div>
         <Link className="btn" href="/keamanan/izin/baru">+ Buat izin baru</Link>
       </div>
       <Flash searchParams={searchParams} />
@@ -74,15 +75,15 @@ export default async function DaftarIzin({ searchParams }) {
         ))}
       </div>
 
-      <div className="card scroll">
+      <CorbelCard i={1} className="card scroll">
         <table>
           <thead><tr><th>Santri</th><th>Jenis</th><th>Jadwal</th><th>Status</th><th>Realisasi</th><th>Aksi</th></tr></thead>
           <tbody>
-            {daftar.map((i) => {
+            {daftar.map((i, idx) => {
               const diLuar = i.keluarAt && !i.kembaliAt;
               const telat = diLuar ? Math.round((sekarang - i.selesai) / 60000) : 0;
               return (
-                <tr key={i.id}>
+                <CorbelRow key={i.id} i={idx}>
                   <td>{i.santri.nama}<div className="mute">{i.santri.nis} | {i.santri.gender === "L" ? "Putra" : "Putri"}</div></td>
                   <td><JenisBadge jenis={i.jenis} /><div className="mute">{i.alasan}</div></td>
                   <td>{fmt(i.mulai)}<br />s/d {fmt(i.selesai)}
@@ -129,13 +130,13 @@ export default async function DaftarIzin({ searchParams }) {
                       {i.status === "DISETUJUI" && diLuar && <Aksi id={i.id} aksi="kembali" label="Catat kembali" />}
                     </div>
                   </td>
-                </tr>
+                </CorbelRow>
               );
             })}
             {daftar.length === 0 && <tr><td colSpan={6} className="mute">Tidak ada data.</td></tr>}
           </tbody>
         </table>
-      </div>
+      </CorbelCard>
     </>
   );
 }

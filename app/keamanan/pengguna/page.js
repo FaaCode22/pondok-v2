@@ -3,6 +3,7 @@ import { prisma } from "@/lib/db";
 import { Flash } from "@/components/ui";
 import FormAksi from "@/components/FormAksi";
 import { buatUser } from "@/app/actions/pengguna";
+import { CorbelTitle, CorbelSub, CorbelCard, CorbelRow } from "@/components/CorbelPageMotion";
 
 const PERAN = { KEAMANAN: "Petugas Keamanan", BENDAHARA: "Bendahara", PENGASUH: "Pengasuh", WALI: "Wali Santri" };
 const PER_HALAMAN = 30;
@@ -37,8 +38,8 @@ export default async function Pengguna({ searchParams }) {
 
   return (
     <>
-      <h1>Pengguna</h1>
-      <p className="sub">Kelola akun semua peran: buat akun, reset password, dan nonaktifkan akun.</p>
+      <CorbelTitle text="Pengguna" />
+      <CorbelSub>Kelola akun semua peran: buat akun, reset password, dan nonaktifkan akun.</CorbelSub>
       <Flash searchParams={searchParams} />
 
       <div className="stat-grid">
@@ -46,7 +47,7 @@ export default async function Pengguna({ searchParams }) {
         <div className="stat"><div className="n">{nonaktif}</div><div className="l">Akun nonaktif</div></div>
       </div>
 
-      <div className="card" style={{ maxWidth: 640 }}>
+      <CorbelCard i={1} className="card" style={{ maxWidth: 640 }}>
         <h2>Buat akun baru</h2>
         <FormAksi action={buatUser} label="Buat akun" pendingLabel="Membuat...">
           <div className="row2">
@@ -64,9 +65,9 @@ export default async function Pengguna({ searchParams }) {
           </div>
           <span className="mute">Password dibuat acak dan hanya tampil sekali setelah akun dibuat.</span>
         </FormAksi>
-      </div>
+      </CorbelCard>
 
-      <div className="card">
+      <CorbelCard i={2} className="card">
         <form className="f" style={{ gridTemplateColumns: "2fr 1fr 1fr auto", alignItems: "end" }}>
           <label>Cari nama / username<input name="q" defaultValue={q} /></label>
           <label>Peran
@@ -86,12 +87,12 @@ export default async function Pengguna({ searchParams }) {
           <table>
             <thead><tr><th>Nama</th><th>Username</th><th>Peran</th><th>HP</th><th>Status</th><th></th></tr></thead>
             <tbody>
-              {daftar.map((u) => (
-                <tr key={u.id}>
+              {daftar.map((u, idx) => (
+                <CorbelRow key={u.id} i={idx}>
                   <td>{u.nama}</td><td><code>{u.username}</code></td><td>{PERAN[u.role]}</td><td>{u.phone || "-"}</td>
                   <td>{u.aktif ? <span className="badge ok">Aktif</span> : <span className="badge err">Nonaktif</span>}</td>
                   <td><Link className="btn sec kecil" href={`/keamanan/pengguna/${u.id}`}>Kelola</Link></td>
-                </tr>
+                </CorbelRow>
               ))}
               {daftar.length === 0 && <tr><td colSpan={6} className="mute">Tidak ada akun.</td></tr>}
             </tbody>
@@ -102,7 +103,7 @@ export default async function Pengguna({ searchParams }) {
           <span className="mute">Halaman {halaman} dari {jmlHal} ({jumlah} akun)</span>
           {halaman < jmlHal && <Link className="btn sec kecil" href={qs(halaman + 1)}>Berikutnya</Link>}
         </div>
-      </div>
+      </CorbelCard>
     </>
   );
 }

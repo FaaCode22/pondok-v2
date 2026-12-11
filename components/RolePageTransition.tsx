@@ -4,6 +4,8 @@ import { motion, MotionConfig } from "motion/react";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
+const EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
 export default function RolePageTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname();
 
@@ -11,9 +13,9 @@ export default function RolePageTransition({ children }: { children: ReactNode }
     <MotionConfig reducedMotion="user">
       <motion.div
         key={pathname}
-        initial={{ opacity: 0, y: 12, filter: "blur(5px)" }}
-        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-        transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+        initial={{ opacity: 0, y: 22, scale: 0.985 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.75, ease: EXPO }}
       >
         {children}
       </motion.div>

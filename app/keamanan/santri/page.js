@@ -3,6 +3,7 @@ import { prisma } from "@/lib/db";
 import { Flash, PoinBadge } from "@/components/ui";
 import FormSantri from "@/components/FormSantri";
 import { tambahSantri, tambahTahunAjaran, aktifkanTahunAjaran } from "@/app/actions/keamanan";
+import { CorbelTitle, CorbelSub, CorbelCard, CorbelRow } from "@/components/CorbelPageMotion";
 
 const PER_HALAMAN = 40;
 
@@ -41,17 +42,17 @@ export default async function DataSantri({ searchParams }) {
 
   return (
     <>
-      <h1>Data Santri</h1>
-      <p className="sub">Total {total} santri aktif: {putra} putra, {putri} putri.</p>
+      <CorbelTitle text="Data Santri" />
+      <CorbelSub>Total {total} santri aktif: {putra} putra, {putri} putri.</CorbelSub>
       <Flash searchParams={searchParams} />
 
       <div className="cols">
-        <div className="card">
+        <CorbelCard i={1}>
           <h2>Tambah santri</h2>
           <FormSantri action={tambahSantri} tahunAjaran={tahunAjaran} aktifId={aktifTA?.id} waliList={waliList} />
-        </div>
+        </CorbelCard>
 
-        <div className="card">
+        <CorbelCard i={2}>
           <h2>Periode / tahun ajaran</h2>
           <table>
             <thead><tr><th>Tahun ajaran</th><th>Status</th><th></th></tr></thead>
@@ -71,10 +72,10 @@ export default async function DataSantri({ searchParams }) {
             <label>Tambah tahun ajaran<input name="nama" placeholder="2027/2028" required pattern="\d{4}/\d{4}" /></label>
             <button className="btn sec" type="submit">Tambah</button>
           </form>
-        </div>
+        </CorbelCard>
       </div>
 
-      <div className="card">
+      <CorbelCard i={3}>
         <form className="f" style={{ gridTemplateColumns: "2fr 1fr 1fr auto", alignItems: "end" }}>
           <label>Cari nama / NIS<input name="q" defaultValue={q} /></label>
           <label>Jenis kelamin
@@ -95,8 +96,8 @@ export default async function DataSantri({ searchParams }) {
           <table>
             <thead><tr><th>NIS</th><th>Nama</th><th>L/P</th><th>Kelas</th><th>Tahun ajaran</th><th>Wali</th><th>Poin</th></tr></thead>
             <tbody>
-              {daftar.map((s) => (
-                <tr key={s.id}>
+              {daftar.map((s, idx) => (
+                <CorbelRow key={s.id} i={idx}>
                   <td>{s.nis}</td>
                   <td><Link href={`/keamanan/santri/${s.id}`}>{s.nama}</Link></td>
                   <td>{s.gender}</td>
@@ -104,7 +105,7 @@ export default async function DataSantri({ searchParams }) {
                   <td>{s.tahunAjaran.nama}</td>
                   <td>{s.wali.nama}</td>
                   <td><PoinBadge poin={s.poin} /></td>
-                </tr>
+                </CorbelRow>
               ))}
               {daftar.length === 0 && <tr><td colSpan={7} className="mute">Tidak ada data.</td></tr>}
             </tbody>
@@ -115,7 +116,7 @@ export default async function DataSantri({ searchParams }) {
           <span className="mute">Halaman {halaman} dari {jmlHal} ({jumlah} santri)</span>
           {halaman < jmlHal && <Link className="btn sec kecil" href={qs(halaman + 1)}>Berikutnya</Link>}
         </div>
-      </div>
+      </CorbelCard>
     </>
   );
 }

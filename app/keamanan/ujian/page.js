@@ -2,6 +2,7 @@ import { prisma } from "@/lib/db";
 import { Flash } from "@/components/ui";
 import { fmtTgl } from "@/lib/time";
 import { tambahUjian, hapusUjian } from "@/app/actions/keamanan";
+import { CorbelTitle, CorbelSub, CorbelCard, CorbelRow } from "@/components/CorbelPageMotion";
 
 const JENIS_UJIAN = [
   "Ujian Tengah Semester Ganjil",
@@ -22,12 +23,12 @@ export default async function PekanUjian({ searchParams }) {
 
   return (
     <>
-      <h1>Pekan Ujian</h1>
-      <p className="sub">Selama pekan ujian, pembuatan dan persetujuan izin pulang dinonaktifkan otomatis (izin berobat tetap boleh).</p>
+      <CorbelTitle text="Pekan Ujian" />
+      <CorbelSub>Selama pekan ujian, pembuatan dan persetujuan izin pulang dinonaktifkan otomatis (izin berobat tetap boleh).</CorbelSub>
       <Flash searchParams={searchParams} />
 
       <div className="cols">
-        <div className="card">
+        <CorbelCard i={1}>
           <h2>Tambah pekan ujian</h2>
           <form action={tambahUjian} className="f">
             <label>Jenis ujian
@@ -47,31 +48,31 @@ export default async function PekanUjian({ searchParams }) {
             </div>
             <button className="btn" type="submit">Simpan</button>
           </form>
-        </div>
+        </CorbelCard>
 
-        <div className="card">
+        <CorbelCard i={2}>
           <h2>Jadwal pekan ujian</h2>
           <table>
             <thead><tr><th>Ujian</th><th>Tanggal</th><th>Status</th><th></th></tr></thead>
             <tbody>
-              {daftar.map((u) => {
+              {daftar.map((u, idx) => {
                 const berlangsung = u.mulai <= sekarang && u.selesai >= sekarang;
                 const lewat = u.selesai < sekarang;
                 return (
-                  <tr key={u.id}>
+                  <CorbelRow key={u.id} i={idx}>
                     <td>{u.nama}<div className="mute">{u.tahunAjaran.nama}</div></td>
                     <td>{fmtTgl(u.mulai)} - {fmtTgl(u.selesai)}</td>
                     <td>{berlangsung ? <span className="badge err">Berlangsung (izin pulang off)</span> : lewat ? <span className="badge">Selesai</span> : <span className="badge warn">Akan datang</span>}</td>
                     <td>
                       <form action={hapusUjian}><input type="hidden" name="id" value={u.id} /><button className="btn bahaya kecil" type="submit">Hapus</button></form>
                     </td>
-                  </tr>
+                  </CorbelRow>
                 );
               })}
               {daftar.length === 0 && <tr><td colSpan={4} className="mute">Belum ada pekan ujian.</td></tr>}
             </tbody>
           </table>
-        </div>
+        </CorbelCard>
       </div>
     </>
   );

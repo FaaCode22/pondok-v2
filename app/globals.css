@@ -1303,12 +1303,16 @@ tbody tr:hover { background: #f6faf7; }
   .cb-pondok-shell .cb-heat-grid { grid-template-columns: 44px repeat(7, minmax(0, 1fr)); gap: 4px; }
   .cb-pondok-shell .cb-heat-cell { height: 18px; }
 }
+.cb-pondok-shell h1,
+.cb-pondok-shell .page-heading-desktop h1,
 .cb-pondok-shell .cb-home-title { color: #111111; }
+.cb-pondok-shell[data-theme="dark"] h1,
+.cb-pondok-shell[data-theme="dark"] .page-heading-desktop h1,
 .cb-pondok-shell[data-theme="dark"] .cb-home-title { color: #ffffff; }
 .cb-pondok-shell .cb-pondok-main { font-size: 14px; }
 .cb-pondok-shell .wrap { max-width: 1400px; margin: 0 auto; padding: 0 0 1rem; width: 100%; }
 .cb-pondok-shell .page-heading-desktop { margin-bottom: 1rem; }
-.cb-pondok-shell .page-heading-desktop h1 { font-size: 1.55rem; color: var(--cb-text); }
+.cb-pondok-shell .page-heading-desktop h1 { font-size: 1.55rem; }
 .cb-pondok-shell .sub, .cb-pondok-shell .mute { color: var(--cb-muted); }
 .cb-pondok-shell .card {
   background: var(--cb-glass); border: 0; border-radius: 22px;

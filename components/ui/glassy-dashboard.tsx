@@ -96,7 +96,7 @@ const dashboardStyles = `
   --gd-primary: #f3ddca;
   --gd-primary-ink: #231a16;
   --gd-pick: #f9eee0;
-  --gd-pick-ink: #241b17;
+  --gd-pick-ink: #fffaf5;
   --gd-coral: #ff9177;
   --gd-teal: #75dac0;
   --gd-ochre: #f1be58;
