@@ -321,7 +321,7 @@ export default function CorbelShell({
 
           {/* top bar */}
           <motion.header
-            className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3.5 px-4 pb-3 pt-4 sm:px-6 lg:grid-cols-[auto_1fr_auto] lg:gap-5 lg:pb-5 xl:pl-[104px] lg:pr-7 lg:pt-[22px]"
+            className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3.5 px-4 pb-3 pt-4 sm:px-6 lg:grid-cols-[auto_1fr_auto] lg:gap-5 lg:pb-5 lg:pl-[104px] lg:pr-7 lg:pt-[22px]"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: EXPO }}
@@ -333,7 +333,7 @@ export default function CorbelShell({
               </span>
               <span className="inline-grid min-w-0 leading-[1.2]">
                 <b className="truncate text-[17px] font-bold tracking-[-0.02em] max-md:text-[15px]">Pondok Mabar</b>
-                <small className="cb-muted whitespace-nowrap text-xs max-xl:hidden">{roleLabel}</small>
+                <small className="cb-muted whitespace-nowrap text-xs max-lg:hidden">{roleLabel}</small>
               </span>
             </Link>
 
@@ -359,7 +359,7 @@ export default function CorbelShell({
             </div>
           </motion.header>
 
-          <main ref={mainRef} className="cb-scroll cb-pondok-main min-w-0 flex-1 px-4 pb-[120px] sm:px-6 lg:overflow-y-auto lg:pb-10 xl:pl-[104px] lg:pr-7">
+          <main ref={mainRef} className="cb-scroll cb-pondok-main min-w-0 flex-1 px-4 pb-[120px] sm:px-6 lg:overflow-y-auto lg:pb-10 lg:pl-[104px] lg:pr-7">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div key={pathname} exit={{ opacity: 0, y: -8, transition: { duration: 0.2 } }}>
                 {children}
