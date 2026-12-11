@@ -239,7 +239,7 @@ export default function CorbelShell({
               </button>
 
               {mobileBellHref && (
-                <Link href={mobileBellHref} aria-label={mobileBellBadge > 0 ? `Notifikasi, ${mobileBellBadge} belum dibaca` : "Notifikasi"} aria-current={isActive(pathname, mobileBellHref, 99) ? "page" : undefined} className="cb-dock-btn">
+                <Link href={mobileBellHref} aria-label={mobileBellBadge > 0 ? `Notifikasi, ${mobileBellBadge} belum dibaca` : "Notifikasi"} aria-current={isActive(pathname, mobileBellHref, 99) ? "page" : undefined} className="cb-dock-btn lg:hidden">
                   <Bell size={18} aria-hidden="true" />
                   {mobileBellBadge > 0 && <span className="absolute right-[11px] top-[10px] h-2 w-2 rounded-full bg-[var(--cb-down)] shadow-[0_0_0_2px_var(--cb-dock)]" aria-hidden="true" />}
                   <span className="cb-tipr">Notifikasi</span>
